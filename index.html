@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday to my baby! 💖</title>
+
+<style>
+/* --- BODY & BACKGROUND --- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+  background: linear-gradient(120deg, #df4040, #1a001a, #4d0080);
+  background-size: 300% 300%;
+  animation: gradientShift 20s ease infinite;
+  color: white;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- HEADINGS & TEXT --- */
+h1, h2, h3 {
+  font-weight: bold;
+  background: linear-gradient(45deg, #FFC0CB, #AEC6CF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px #FFC0CB, 0 0 20px #AEC6CF;
+  margin: 20px 0;
+}
+
+/* --- EMOJI NO GLOW --- */
+.no-glow {
+  text-shadow: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+/* --- SECTIONS --- */
+section {
+  display: none;
+  padding: 40px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 1s, transform 1s;
+}
+
+section.active {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --- IMAGES --- */
+img {
+  width: 200px;
+  border-radius: 20px;
+  margin: 15px;
+  box-shadow: 0 0 20px #ff4d6d;
+  transition: transform 0.3s ease;
+}
+img:hover {
+  transform: scale(1.05);
+}
+
+/* --- PHOTO + CAPTION --- */
+.photo-container {
+  display: inline-block; 
+  margin: 15px;
+  text-align: center;
+}
+
+.caption {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #ffc0cb;
+}
+
+/* --- BUTTONS --- */
+button {
+  padding: 12px 25px;
+  margin: 20px 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  background: rgba(255,192,203,0.3);
+  color: white;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 15px rgba(255,192,203,0.7), 0 5px 20px rgba(255,192,203,0.3);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #FFC0CB, 0 10px 30px rgba(255,192,203,0.5);
+}
+
+/* --- SURPRISE MESSAGE --- */
+#surprise {
+  display: none;
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ffc0cb;
+}
+
+/* --- FLOATING HEARTS --- */
+.heart {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.8;
+  animation: float 6s linear infinite, sparkle 1.5s ease-in-out infinite, rotateHeart 4s linear infinite;
+  font-weight: bold;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) scale(1); opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes sparkle {
+  0%,100% { text-shadow: 0 0 5px; }
+  50% { text-shadow: 0 0 20px; }
+}
+
+@keyframes rotateHeart {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* --- LAST PAGE SOFT TEXT GLOW --- */
+#page4 h2, #page4 p {
+  text-shadow: 0 0 5px #FFC0CB, 0 0 10px #AEC6CF;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: TITLE + MUSIC -->
+<section id="page1" class="active">
+  <h1>HAPPY BIRTHDAY TO MY BABY <span class="no-glow">❤️🎂🎈</span></h1>
+  <h2>Today is all about you, my guggu buggu 💖</h2>
+  <button onclick="playFromTime()">Play Music 🎵</button>
+  <button onclick="goToMemories()">Next ➡️</button>
+</section>
+
+<!-- PAGE MEMORIES -->
+<section id="pageMemories">
+  <h2>Bubuu ki pyaari pyaari photos khichiiikhichiikhichiii 💖</h2>
+
+  <div class="photo-container">
+    <img src="photo3.jpeg" alt="Memory 1" loading="lazy">
+    <p class="caption">ye to mera chotta sa baby hai🥰</p>
+  </div>
+
+  <div class="photo-container">
+    <img src="photo4.jpeg" alt="Memory 2" loading="lazy">
+    <p class="caption">Meri barbieeeee💖</p>
+  </div>
+
+  <div class="photo-container">
+    <img src="eyessss.jpeg" alt="Memory 3" loading="lazy">
+    <p class="caption">Mosttt beautiful eyesss</p>
+  </div>
+
+  <div class="photo-container">
+    <img src="photo5.jpeg" alt="Memory 4" loading="lazy">
+    <p class="caption">Stressed na hovo baby</p>
+  </div>
+
+  <div class="photo-container">
+    <img src="photo8.jpeg" alt="Memory 5" loading="lazy">
+    <p class="caption">Huhuhuhuhu</p>
+  </div>
+<div class="photo-container">
+    <img src="photo1.jpg.jpeg"  alt="Memory 6" loading="lazy">
+    <p class="caption">Holding you = holding my world🥹🌍</p>
+</div>
+<div class="photo-container">
+    <img src="photo2.jpg.jpeg"  alt="Memory 7" loading="lazy">
+    <p class="caption">Holding flowers, holding hearts🌹🌸❤️</p>
+</div>
+ <div class="photo-container">
+    <img src="photo6.jpeg" alt="Memory 8" loading="lazy">
+    <p class="caption">Hand in hand,forever us❤️</p>
+  </div>
+  <div class="photo-container">
+    <img src="photo7.jpeg" alt="Memory 9" loading="lazy">
+    <p class="caption">Wherever you go that's where i'll follow</p>
+  </div>
+  <button onclick="goBackPage('page1')">⬅️ Back</button>
+  <button onclick="goToPage3()">Next ➡️</button>
+</section>
+
+<!-- PAGE 3: FOR YOU -->
+<section id="page3">
+  <h2>For You 💌</h2>
+  <button onclick="showMessage()">Click Me</button>
+  <div id="surprise">
+    <p>Happy birthday, my love, my bubuu, my gugguu, my barbie 💖</p>
+    <p>my kuchuuupuchuuu, my sohna sohna kaka, my little angel, my son, my babyboy, my everything</p>
+    <p>You are my today and all of my tomorrows.</p>
+    <p>I never want to lose you.</p>
+  </div>
+  <button onclick="goBackPage('pageMemories')">⬅️ Back</button>
+  <button onclick="goToPage4('pageMemories')">Next ➡️</button>
+</section>
+
+<!-- PAGE 4: I WANT TO SAY- -->
+<section id="page4">
+  <h2>I WANT TO SAY- ❤️</h2>
+  <p>
+    You are the best best best baby in this world 🥹🥹🥹 You mean more to me than I can ever explain in words. 
+    <p>Every moment with you is very special for me. Your eyes, your smile, your everything makes my world brighter every day 🥹💋</p>
+    <p> I love how calm you are, and how you always make me feel special. You always show me how beautiful love is 🥹💕 I promise to stand by you always and forever ♾️</p>
+  </p>
+  <p>
+    HAPPY BIRTHDAY ONCE AGAIN MY BABYYY 🥳❤️🎂🍰 Ummmaaahhhhhhh!!!! 💋💋💋💋💋💋💋💋💋💋💋
+  </p>
+  <button onclick="goBackPage('page3')">⬅️ Back</button>
+</section>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* --- MUSIC --- */
+function playFromTime() {
+  const audio = document.getElementById('music');
+  audio.currentTime = 50; 
+  audio.play();
+}
+
+/* --- PAGE NAVIGATION --- */
+function goToMemories() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("pageMemories").classList.add("active");
+}
+function goToPage3() {
+  document.getElementById("pageMemories").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+}
+function goToPage4() {
+  document.getElementById("page3").classList.remove("active");
+  document.getElementById("page4").classList.add("active");
+}
+function goBackPage(previousPageId) {
+  document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById(previousPageId).classList.add("active");
+}
+
+/* --- SURPRISE MESSAGE --- */
+function showMessage() { document.getElementById("surprise").style.display = "block"; }
+
+/* --- FLOATING PASTEL HEARTS --- */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  const hearts = ["❤️","💖","💕"];
+  heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+  heart.style.color = ["#FFC0CB", "#AEC6CF"][Math.floor(Math.random()*2)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = Math.random() * 100 + "vh";
+  heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+  document.body.appendChild(heart);
+
+  heart.animate(
+    [
+      { transform: `translateY(0) scale(1)`, opacity: 1 },
+      { transform: `translateY(-150vh) scale(1.5)`, opacity: 0 }
+    ],
+    { duration: 6000 + Math.random() * 2000, iterations: 1, easing: "linear" }
+  );
+
+  setTimeout(() => { heart.remove(); }, 8000);
+}, 300);
+</script>
+
+</body>
+</html>
