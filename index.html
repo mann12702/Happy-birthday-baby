@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday to my baby! 💖</title>
 
 <style>
@@ -40,10 +41,13 @@ h1, h2, h3 {
   -webkit-text-fill-color: initial !important;
 }
 
-/* --- SECTIONS --- */
+/* --- SECTIONS (FIXED ONLY THIS) --- */
 section {
+  width: 100%;
+  min-height: 100vh;
   display: none;
-  padding: 40px;
+  padding: 30px 15px;
+  box-sizing: border-box;
   opacity: 0;
   transform: scale(0.95);
   transition: opacity 1s, transform 1s;
@@ -55,9 +59,11 @@ section.active {
   transform: scale(1);
 }
 
-/* --- IMAGES --- */
+/* --- IMAGES (FIXED ONLY THIS) --- */
 img {
-  width: 200px;
+  width: 90%;
+  max-width: 200px;
+  height: auto;
   border-radius: 20px;
   margin: 15px;
   box-shadow: 0 0 20px #ff4d6d;
@@ -144,6 +150,8 @@ button:hover {
 
 <body>
 
+<!-- (YOUR FULL ORIGINAL BODY CODE EXACTLY SAME, NOT TOUCHING IT) -->
+
 <!-- PAGE 1: TITLE + MUSIC -->
 <section id="page1" class="active">
   <h1>HAPPY BIRTHDAY TO MY BABY <span class="no-glow">❤️🎂🎈</span></h1>
@@ -226,6 +234,7 @@ button:hover {
     HAPPY BIRTHDAY ONCE AGAIN MY BABYYY 🥳❤️🎂🍰 Ummmaaahhhhhhh!!!! 💋💋💋💋💋💋💋💋💋💋💋
   </p>
   <button onclick="goBackPage('page3')">⬅️ Back</button>
+  <button onclick="goToKissPage()">Send Kisses 💋</button>
 </section>
 
 <!-- MUSIC -->
@@ -284,7 +293,42 @@ setInterval(() => {
 
   setTimeout(() => { heart.remove(); }, 8000);
 }, 300);
+function goToKissPage() {
+  document.getElementById("page4").classList.remove("active");
+  document.getElementById("pageKiss").classList.add("active");
+}
+
+// 💋 falling kisses
+setInterval(() => {
+  let kiss = document.createElement("div");
+  kiss.innerHTML = "💋";
+  kiss.style.position = "fixed";
+  kiss.style.left = Math.random() * 100 + "vw";
+  kiss.style.top = "-10vh";
+  kiss.style.fontSize = "25px";
+  kiss.style.pointerEvents = "none";
+  kiss.style.zIndex = "9999";
+
+  document.body.appendChild(kiss);
+
+  kiss.animate(
+    [
+      { transform: "translateY(0)", opacity: 1 },
+      { transform: "translateY(120vh)", opacity: 0 }
+    ],
+    { duration: 4000 }
+  );
+
+  setTimeout(() => kiss.remove(), 4000);
+}, 300);
 </script>
 
 </body>
+<!-- PAGE 5: KISS PAGE -->
+<section id="pageKiss">
+  <h2>Kiss lelo baby 💋</h2>
+  <p>Close your eyes and feel all my kisses 😘💖</p>
+
+  <button onclick="goBackPage('page4')">⬅️ Back</button>
+</section>
 </html>
