@@ -156,6 +156,7 @@ button:hover {
 <section id="page1" class="active">
   <h1>HAPPY BIRTHDAY TO MY BABY <span class="no-glow">❤️🎂🎈</span></h1>
   <h2>Today is all about you, my guggu buggu 💖</h2>
+  <H3> (everyday is all about my baby)</H3>
   <button onclick="playFromTime()">Play Music 🎵</button>
   <button onclick="goToMemories()">Next ➡️</button>
 </section>
@@ -231,7 +232,7 @@ button:hover {
     <p> I love how calm you are, and how you always make me feel special. You always show me how beautiful love is 🥹💕 I promise to stand by you always and forever ♾️</p>
   </p>
   <p>
-    HAPPY BIRTHDAY ONCE AGAIN MY BABYYY 🥳❤️🎂🍰 Ummmaaahhhhhhh!!!! 💋💋💋💋💋💋💋💋💋💋💋
+    HAPPY BIRTHDAY ONCE AGAIN MY BABYYY 🥳❤️🎂🍰 I LOVE YOU💋💋💋💋💋💋💋💋💋💋💋
   </p>
   <button onclick="goBackPage('page3')">⬅️ Back</button>
   <button onclick="goToKissPage()">Send Kisses 💋</button>
@@ -321,13 +322,40 @@ setInterval(() => {
 
   setTimeout(() => kiss.remove(), 4000);
 }, 300);
+setInterval(() => {
+  // check if kiss page is active
+  if (!document.getElementById("pageKiss").classList.contains("active")) return;
+
+  let kiss = document.createElement("div");
+  kiss.innerHTML = "💋";
+  kiss.style.position = "fixed";
+  kiss.style.left = Math.random() * 100 + "vw";
+  kiss.style.top = "-10vh";
+  kiss.style.fontSize = "25px";
+  kiss.style.pointerEvents = "none";
+  kiss.style.zIndex = "9999";
+
+  document.body.appendChild(kiss);
+
+  kiss.animate(
+    [
+      { transform: "translateY(0)", opacity: 1 },
+      { transform: "translateY(120vh)", opacity: 0 }
+    ],
+    { duration: 4000 }
+  );
+
+  setTimeout(() => kiss.remove(), 4000);
+}, 300);
 </script>
 
 </body>
 <!-- PAGE 5: KISS PAGE -->
 <section id="pageKiss">
-  <h2>Kiss lelo baby 💋</h2>
-  <p>Close your eyes and feel all my kisses 😘💖</p>
+  <h2>Kiss lelo baby 💋
+    <h3>ummmahhhh ummmmahhhh umaahhhhhhh ummahhhhhhhh</h3>
+  </h2>
+  <p>ummmmmmmaaaaaaahhhhhhhhhhhhhhhhhhh😘💖</p>
 
   <button onclick="goBackPage('page4')">⬅️ Back</button>
 </section>
